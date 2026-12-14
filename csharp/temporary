@@ -1,0 +1,64 @@
+using System;
+
+namespace InterfacePolymorphismDemo
+{
+    // ==========================================
+    // INTERFACE DEFINITION
+    // ==========================================
+    
+    // Defines a contract that any implementing class must follow.
+    public interface IQuittable
+    {
+        // A void method with no implementation details. 
+        // Any class inheriting this interface must provide the concrete logic for Quit().
+        void Quit();
+    }
+
+    // ==========================================
+    // CLASS DEFINITION
+    // ==========================================
+    
+    // The Employee class represents a worker and implements the IQuittable interface.
+    public class Employee : IQuittable
+    {
+        // Auto-implemented properties to store the employee's name details.
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+
+        // Constructor to easily initialize an Employee object with names.
+        public Employee(string firstName, string lastName)
+        {
+            FirstName = firstName;
+            LastName = lastName;
+        }
+
+        // Implementation of the Quit() method required by the IQuittable interface.
+        public void Quit()
+        {
+            // Custom implementation behavior: print a message to the console.
+            Console.WriteLine($"{FirstName} {LastName} has officially submitted their resignation and quit the job.");
+        }
+    }
+
+    // ==========================================
+    // PROGRAM ENTRY POINT
+    // ==========================================
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // POLYMORPHISM IN ACTION:
+            // We create an instance of Employee, but we declare its type as the interface IQuittable.
+            // This is valid because the Employee class implements the IQuittable interface.
+            IQuittable quitableEmployee = new Employee("Jane", "Doe");
+
+            // Call the Quit() method on the interface-typed object.
+            // At runtime, the application knows to execute the implementation inside the Employee class.
+            quitableEmployee.Quit();
+
+            // Keep the console window open until the user presses a key.
+            Console.WriteLine("\nPress any key to exit...");
+            Console.ReadKey();
+        }
+    }
+}
